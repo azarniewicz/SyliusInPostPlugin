@@ -1,6 +1,7 @@
 /vendor/
 /node_modules/
 /composer.lock
+/var/
 
 /etc/build/*
 !/etc/build/.gitignore
@@ -12,3 +13,6 @@
 /behat.yml
 /phpspec.yml
 /phpunit.xml
+
+# Docker
+/.env.docker.local

@@ -1,0 +1,38 @@
+services:
+  mysql:
+    image: mysql:8.0
+    platform: linux/amd64
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: sylius_test
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  php:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - .:/app:cached
+      - ~/.composer:/root/.composer:cached
+    environment:
+      APP_ENV: test
+      DATABASE_URL: mysql://root:root@mysql:3306/sylius_test?serverVersion=8.0
+      PANTHER_NO_SANDBOX: 1
+      PANTHER_CHROME_DRIVER_BINARY: /usr/bin/chromedriver
+      PANTHER_WEB_SERVER_PORT: 8080
+    depends_on:
+      mysql:
+        condition: service_healthy
+    working_dir: /app
+    command: sleep infinity
+
+volumes:
+  mysql_data:

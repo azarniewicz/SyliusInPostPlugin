@@ -34,6 +34,58 @@ Follow the [installation guide](doc/installation.md) for detailed setup instruct
 
 See the [usage guide](doc/usage.md) for configuration and usage instructions.
 
+## Development
+
+### Running Tests
+
+The plugin uses Docker for running tests. Available commands:
+
+```bash
+# Build and start containers
+make build
+make up
+
+# Install dependencies and setup database
+make install
+
+# Run all Behat tests
+make test
+
+# Run UI tests only
+make test-ui
+
+# Dry run (check scenarios load)
+make test-dry
+
+# Run PHPStan static analysis
+make phpstan
+
+# Open shell in PHP container
+make shell
+
+# View logs
+make logs
+
+# Clean up everything
+make clean
+```
+
+### Manual Docker Commands
+
+```bash
+# Start containers
+docker compose up -d
+
+# Run Behat tests
+docker compose exec php php -d memory_limit=1G vendor/bin/behat --strict
+
+# Run PHPStan
+docker compose exec php vendor/bin/phpstan analyse
+
+# Access database
+docker compose exec mysql mysql -uroot -proot sylius_test
+```
+
 ## Credits
 
 Based on [BitBag SyliusInPostPlugin](https://github.com/BitBagCommerce/SyliusInPostPlugin).
