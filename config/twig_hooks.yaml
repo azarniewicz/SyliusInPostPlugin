@@ -1,0 +1,31 @@
+sylius_twig_hooks:
+    hooks:
+        # Shop layout - scripts with EasyPack SDK
+        'sylius_shop.base#javascripts':
+            bitbag_inpost_scripts:
+                template: '@BitBagSyliusInPostPlugin/twig_hooks/shop/shared/layout/base/scripts.html.twig'
+                priority: 0
+
+        # Shop layout - styles (keep original)
+        'sylius_shop.base#stylesheets':
+            bitbag_inpost_styles:
+                template: '@BitBagSyliusInPostPlugin/Shop/_styles.html.twig'
+                priority: 0
+
+        # Shop checkout - geowidget in shipping method details
+        sylius_shop.checkout.select_shipping.content.form.shipments.shipment.choice.details:
+            bitbag_inpost_description:
+                template: '@BitBagSyliusInPostPlugin/twig_hooks/shop/checkout/select_shipping/content/form/shipments/shipment/choice/details/description.html.twig'
+                priority: 0
+
+        # Admin layout - styles and scripts with EasyPack SDK
+        'sylius_admin.base#stylesheets':
+            bitbag_inpost_assets:
+                template: '@BitBagSyliusInPostPlugin/twig_hooks/admin/shared/layout/base/stylesheets.html.twig'
+                priority: 0
+
+        # Admin order show - geowidget in customer section
+        sylius_admin.order.show.content.sections.customer:
+            bitbag_inpost_shipping_address:
+                template: '@BitBagSyliusInPostPlugin/twig_hooks/admin/order/show/content/sections/customer/shipping_address.html.twig'
+                priority: 200

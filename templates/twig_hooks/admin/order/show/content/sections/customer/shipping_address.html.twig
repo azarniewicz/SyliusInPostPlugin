@@ -1,0 +1,4 @@
+{% set order = hookable_metadata.context.order %}
+{% if order.shippingAddress is not null %}
+    {% include "@BitBagSyliusInPostPlugin/Admin/Order/Show/_InPostGeowidget.html.twig" %}
+{% endif %}
