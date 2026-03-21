@@ -3,4 +3,4 @@ bitbag_shipping_export_plugin:
     prefix: /admin
 
 bitbag_inpost_plugin:
-    resource: "@BitBagSyliusInPostPlugin/Resources/config/routes.yml"
+    resource: "@BitBagSyliusInPostPlugin/config/routes.yml"

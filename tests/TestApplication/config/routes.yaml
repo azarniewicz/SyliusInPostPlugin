@@ -1,0 +1,2 @@
+bitbag_sylius_inpost_plugin:
+    resource: "@BitBagSyliusInPostPlugin/config/routes.xml"

@@ -1,0 +1,5 @@
+imports:
+    - { resource: "packages/doctrine.yaml" }
+    - { resource: "services_test.php" }
+    - { resource: "@BitBagSyliusShippingExportPlugin/Resources/config/config.yml" }
+    - { resource: "@BitBagSyliusInPostPlugin/config/config.yml" }

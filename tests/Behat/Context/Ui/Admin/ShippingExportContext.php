@@ -12,20 +12,14 @@ declare(strict_types=1);
 namespace Tests\BitBag\SyliusInPostPlugin\Behat\Context\Ui\Admin;
 
 use Behat\Behat\Context\Context;
-use Tests\BitBag\SyliusInPostPlugin\Behat\Mocker\InPostApiMocker;
 use Tests\BitBag\SyliusInPostPlugin\Behat\Page\Admin\ShippingExport\IndexPageInterface;
 
 final class ShippingExportContext implements Context
 {
     private IndexPageInterface $indexPage;
 
-    private InPostApiMocker $inPostApiMocker;
-
-    public function __construct(
-        IndexPageInterface $indexPage,
-        InPostApiMocker $inPostApiMocker,
-    ) {
-        $this->inPostApiMocker = $inPostApiMocker;
+    public function __construct(IndexPageInterface $indexPage)
+    {
         $this->indexPage = $indexPage;
     }
 
@@ -34,9 +28,7 @@ final class ShippingExportContext implements Context
      */
     public function iExportAllNewShipments(): void
     {
-        $this->inPostApiMocker->performActionInApiSuccessfulScope(function () {
-            $this->indexPage->exportAllShipments();
-        });
+        $this->indexPage->exportAllShipments();
     }
 
     /**
@@ -44,9 +36,7 @@ final class ShippingExportContext implements Context
      */
     public function iExportFirsShipments(): void
     {
-        $this->inPostApiMocker->performActionInApiSuccessfulScope(function () {
-            $this->indexPage->exportFirsShipment();
-        });
+        $this->indexPage->exportFirsShipment();
     }
 
     /**

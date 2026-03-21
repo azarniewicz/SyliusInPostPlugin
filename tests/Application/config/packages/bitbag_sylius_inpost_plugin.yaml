@@ -1,2 +1,2 @@
 imports:
-  - { resource: "@BitBagSyliusInPostPlugin/Resources/config/config.yml" }
+    - { resource: "@BitBagSyliusInPostPlugin/config/config.yml" }

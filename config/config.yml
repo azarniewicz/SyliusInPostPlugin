@@ -9,7 +9,6 @@ imports:
     - { resource: "@BitBagSyliusInPostPlugin/config/resource/bitbag_inpost.yml" }
     - { resource: "@BitBagSyliusInPostPlugin/config/grid/*" }
     - { resource: "@BitBagSyliusInPostPlugin/config/twig_hooks.yaml" }
-    - { resource: "@BitBagSyliusInPostPlugin/Resources/config/grid/*" }
 
 twig:
     globals:

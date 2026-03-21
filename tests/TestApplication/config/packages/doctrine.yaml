@@ -1,0 +1,4 @@
+doctrine:
+    orm:
+        proxy_namespace: 'Proxies'
+        enable_lazy_ghost_objects: true
