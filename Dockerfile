@@ -23,6 +23,7 @@ RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
         pdo_mysql \
         zip \
         gd \
+        exif \
         opcache \
     && apk del $PHPIZE_DEPS
 
@@ -47,8 +48,8 @@ COPY . /app
 # Copy Docker-specific .env file for tests
 RUN cp .env.docker tests/TestApplication/.env
 
-# Install dependencies
-RUN composer install --no-interaction --no-scripts --prefer-dist
+# Install dependencies (update lock file for PHP 8.3 compatibility)
+RUN composer update --no-interaction --no-scripts --prefer-dist
 
 # Expose port for web server
 EXPOSE 8080

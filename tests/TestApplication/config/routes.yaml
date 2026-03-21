@@ -1,2 +1,5 @@
+bitbag_shipping_export_plugin:
+    resource: "@BitBagSyliusShippingExportPlugin/Resources/config/routing.yml"
+
 bitbag_sylius_inpost_plugin:
-    resource: "@BitBagSyliusInPostPlugin/config/routes.xml"
+    resource: "@BitBagSyliusInPostPlugin/config/routes.yml"
