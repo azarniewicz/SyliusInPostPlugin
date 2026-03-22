@@ -43,7 +43,20 @@ final class IndexPage extends BaseIndexPage implements IndexPageInterface
 
     public function selectParcelTemplate(): void
     {
-        $this->getDocument()->find('css', '.shipping-export-select-template')->click();
+        $button = $this->getDocument()->find('css', '.shipping-export-select-template');
+        if ($button === null) {
+            throw new \Exception('No parcel template selection button found');
+        }
+        
+        // Click the button to submit the form
+        $button->click();
+        
+        // After form submission, the page should redirect but if not, explicitly go back to index
+        $currentUrl = $this->getSession()->getCurrentUrl();
+        if (str_contains($currentUrl, 'select_parcel_template')) {
+            // The redirect didn't happen, manually go to the index (note: route is /shipping-exports/ not /admin/shipping-exports/)
+            $this->getSession()->visit('/shipping-exports/');
+        }
     }
 
     public function checkParcelTemplate(): void

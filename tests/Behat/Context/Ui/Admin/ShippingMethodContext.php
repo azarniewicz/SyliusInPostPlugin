@@ -29,4 +29,10 @@ class ShippingMethodContext implements Context
     {
         $this->updatePage->attachFile($path);
     }
+
+    /** @When I save my changes */
+    public function iSaveMyChanges(): void
+    {
+        $this->updatePage->saveChanges();
+    }
 }

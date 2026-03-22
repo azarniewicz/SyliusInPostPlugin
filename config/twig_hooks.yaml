@@ -29,3 +29,15 @@ sylius_twig_hooks:
             bitbag_inpost_shipping_address:
                 template: '@BitBagSyliusInPostPlugin/twig_hooks/admin/order/show/content/sections/customer/shipping_address.html.twig'
                 priority: 200
+
+        # Admin shipping method form - image field (create)
+        sylius_admin.shipping_method.create.content.form.general:
+            bitbag_inpost_image:
+                template: '@BitBagSyliusInPostPlugin/twig_hooks/admin/shipping_method/form/general/image.html.twig'
+                priority: -100
+
+        # Admin shipping method form - image field (update)
+        sylius_admin.shipping_method.update.content.form.general:
+            bitbag_inpost_image:
+                template: '@BitBagSyliusInPostPlugin/twig_hooks/admin/shipping_method/form/general/image.html.twig'
+                priority: -100

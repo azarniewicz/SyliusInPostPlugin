@@ -1,0 +1,7 @@
+{% if hookable_metadata.context.form.image is defined %}
+<div class="mb-3">
+    <label class="form-label">{{ 'bitbag_sylius_inpost_plugin.ui.shipping_method_image'|trans }}</label>
+    {{ form_widget(hookable_metadata.context.form.image) }}
+    {{ form_errors(hookable_metadata.context.form.image) }}
+</div>
+{% endif %}

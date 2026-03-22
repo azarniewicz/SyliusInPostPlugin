@@ -16,4 +16,6 @@ use Sylius\Behat\Page\Admin\ShippingMethod\UpdatePageInterface as BaseUpdatePage
 interface UpdatePageInterface extends BaseUpdatePageInterface
 {
     public function attachFile(string $path): void;
+
+    public function saveChanges(): void;
 }

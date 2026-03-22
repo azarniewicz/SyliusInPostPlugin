@@ -22,9 +22,43 @@ final class UpdatePage extends BaseUpdatePage implements UpdatePageInterface
 
         Assert::notEmpty($filesPath);
 
-        $this->getDocument()->attachFileToField(
+        $document = $this->getDocument();
+
+        // Try multiple possible field names for the image file input
+        $fieldNames = [
+            'sylius_shipping_method[image][file]',
             'sylius_shipping_method_image_file',
-            $filesPath . $path,
-        );
+            'bitbag_inpost_shipping_method_image_file',
+        ];
+
+        foreach ($fieldNames as $fieldName) {
+            try {
+                $document->attachFileToField($fieldName, $filesPath . $path);
+                return;
+            } catch (\Exception $e) {
+                continue;
+            }
+        }
+
+        // If none worked, try finding by CSS selector
+        $fileInput = $document->find('css', 'input[type="file"][name*="image"]');
+        if ($fileInput !== null) {
+            $fileInput->attachFile($filesPath . $path);
+            return;
+        }
+
+        throw new \RuntimeException('Could not find image file input field');
+    }
+
+    public function saveChanges(): void
+    {
+        $saveButton = $this->getDocument()->find('css', '[data-test-update-changes-button]');
+        if ($saveButton !== null) {
+            $saveButton->click();
+            return;
+        }
+        
+        // Fallback for older Sylius versions
+        $this->getDocument()->pressButton('sylius_save_changes_button');
     }
 }

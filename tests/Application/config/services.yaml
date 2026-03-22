@@ -15,3 +15,26 @@ services:
     Psr\Http\Message\UriFactoryInterface: '@nyholm.psr7.psr17_factory'
     
     Psr\Http\Client\ClientInterface: '@http_client'
+
+    # Override shipping export controller to use test app version with trait
+    bitbag.controller.shipping_export:
+        class: Tests\BitBag\SyliusInPostPlugin\Application\src\Controller\ShippingExportController
+        arguments:
+            $metadata: '@bitbag.metadata.shipping_export'
+            $requestConfigurationFactory: '@sylius.resource_controller.request_configuration_factory'
+            $repository: '@bitbag.repository.shipping_export'
+            $factory: '@bitbag.factory.shipping_export'
+            $singleResourceProvider: '@sylius.resource_controller.single_resource_provider'
+            $resourcesCollectionProvider: '@sylius.resource_controller.resources_collection_provider'
+            $formFactory: '@sylius.resource_controller.form_factory'
+            $redirectHandler: '@sylius.resource_controller.redirect_handler'
+            $flashHelper: '@sylius.resource_controller.flash_helper'
+            $authorizationChecker: '@sylius.resource_controller.authorization_checker'
+            $eventDispatcher: '@sylius.resource_controller.event_dispatcher'
+            $stateMachineFactory: '@sylius.resource_controller.state_machine'
+            $resourceUpdateHandler: '@sylius.resource_controller.resource_update_handler'
+            $resourceDeleteHandler: '@sylius.resource_controller.resource_delete_handler'
+            $twig: '@twig'
+        calls:
+            - [setContainer, ["@service_container"]]
+        public: true

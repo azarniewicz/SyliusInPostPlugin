@@ -13,6 +13,7 @@ namespace BitBag\SyliusInPostPlugin\Form\Type\Extension;
 
 use BitBag\SyliusInPostPlugin\Form\Type\ShippingMethodImageType;
 use Sylius\Bundle\ShippingBundle\Form\Type\ShippingMethodType;
+use Sylius\Component\Core\Model\ImageAwareInterface;
 use Symfony\Component\Form\AbstractTypeExtension;
 use Symfony\Component\Form\FormBuilderInterface;
 
