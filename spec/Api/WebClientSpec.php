@@ -16,7 +16,11 @@ use BitBag\SyliusShippingExportPlugin\Entity\ShippingGatewayInterface;
 use Psr\Http\Client\ClientInterface;
 use PhpSpec\ObjectBehavior;
 use Psr\Http\Message\RequestFactoryInterface;
+use Prophecy\Argument;
+use Psr\Http\Message\RequestInterface;
+use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\StreamFactoryInterface;
+use Psr\Http\Message\StreamInterface;
 
 final class WebClientSpec extends ObjectBehavior
 {
@@ -78,5 +82,64 @@ final class WebClientSpec extends ObjectBehavior
         $shippingGateway->getConfigValue('organization_id')->willReturn(self::ORGANIZATION_ID);
         $shippingGateway->getConfigValue('environment')->willReturn('https://sandbox-api-shipx-pl.easypack24.net');
         $this->setShippingGateway($shippingGateway);
+    }
+
+    public function it_sends_get_point_request_with_empty_body_and_returns_decoded_data(
+        ClientInterface $client,
+        RequestFactoryInterface $requestFactory,
+        StreamFactoryInterface $streamFactory,
+        ShippingGatewayInterface $shippingGateway,
+        RequestInterface $request,
+        ResponseInterface $response,
+        StreamInterface $stream,
+    ): void {
+        $this->mockSetShippingGatewayMethod($shippingGateway);
+
+        $url = self::API_ENDPOINT . '/points/' . self::POINT_NAME;
+
+        $requestFactory->createRequest('GET', $url)->willReturn($request);
+        $request->withHeader('Content-Type', 'application/json')->willReturn($request);
+        $request->withHeader('Authorization', 'Bearer 1234567890.abcdefghij')->willReturn($request);
+
+        $streamFactory->createStream(Argument::any())->shouldNotBeCalled();
+
+        $response->getStatusCode()->willReturn(200);
+        $response->getBody()->willReturn($stream);
+        $stream->__toString()->willReturn(json_encode(['name' => self::POINT_NAME]));
+        $client->sendRequest($request)->willReturn($response);
+
+        $this->getPointByName(self::POINT_NAME)->shouldReturn(['name' => self::POINT_NAME]);
+    }
+
+    public function it_sends_json_body_when_data_is_provided(
+        ClientInterface $client,
+        RequestFactoryInterface $requestFactory,
+        StreamFactoryInterface $streamFactory,
+        ShippingGatewayInterface $shippingGateway,
+        RequestInterface $request,
+        ResponseInterface $response,
+        StreamInterface $stream,
+    ): void {
+        $this->mockSetShippingGatewayMethod($shippingGateway);
+
+        $url = self::API_ENDPOINT . '/organizations/' . self::ORGANIZATION_ID . '/shipments/labels';
+        $data = [
+            'format' => 'pdf',
+            'type' => self::LABEL_TYPE,
+            'shipment_ids' => [1, 2],
+        ];
+
+        $streamFactory->createStream(json_encode($data))->willReturn($stream);
+        $requestFactory->createRequest('POST', $url)->willReturn($request);
+        $request->withHeader('Content-Type', 'application/json')->willReturn($request);
+        $request->withHeader('Authorization', 'Bearer 1234567890.abcdefghij')->willReturn($request);
+        $request->withBody($stream)->willReturn($request);
+
+        $response->getStatusCode()->willReturn(200);
+        $response->getBody()->willReturn($stream);
+        $stream->__toString()->willReturn(json_encode(['labels' => 'ok']));
+        $client->sendRequest($request)->willReturn($response);
+
+        $this->request('POST', $url, $data, false)->shouldReturn(json_encode(['labels' => 'ok']));
     }
 }
